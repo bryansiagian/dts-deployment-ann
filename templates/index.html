@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cat vs Dog</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f3f0e8; color: #22382f; font: 16px system-ui, sans-serif; }
+    main { width: min(92%, 34rem); margin: clamp(2rem, 8vw, 6rem) auto; padding: clamp(1.25rem, 5vw, 2.75rem);
+           border: 1px solid #d9ded5; border-radius: 1rem; background: #fffdf9; }
+    h1 { margin: 0 0 1.25rem; font: 700 clamp(2.2rem, 8vw, 3.5rem)/1.05 Georgia, serif; }
+    form { display: grid; gap: .65rem; }
+    input, button { font: inherit; padding: .65rem .75rem; border-radius: .45rem; }
+    input { border: 1px solid #8b9c92; width: 100%; }
+    small { color: #4b5f55; }
+    button { margin-top: .55rem; border: 0; color: #fff; background: #1c6249; cursor: pointer; }
+    button:hover { background: #164e3a; }
+    output { display: block; margin-top: 1.25rem; padding: .85rem 1rem; border-radius: .5rem; background: #e9f0e8; }
+    output strong { display: block; margin-top: .2rem; font-size: 1.4rem; }
+    output img { display: block; width: 100%; max-width: 12rem; height: auto; margin-top: .65rem; border-radius: .4rem; }
+    [role="alert"] { color: #a42626; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Cat vs Dog</h1>
+    {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+    <form action="{{ url_for('index') }}" method="post" enctype="multipart/form-data">
+      <label for="image">Pilih foto kucing atau anjing</label>
+      <input id="image" type="file" name="image" accept="image/jpeg,image/png,image/webp"
+             aria-describedby="image-limit" required>
+      <small id="image-limit">JPEG, PNG, atau WebP · maksimal 4 MB dan 12 megapiksel</small>
+      <button type="submit">Prediksi gambar</button>
+    </form>
+    {% if prediction %}
+    <output>
+      Hasil prediksi
+      <strong>{{ prediction }}</strong>
+      <img src="data:image/jpeg;base64,{{ preview }}" alt="Pratinjau gambar setelah diproses model"
+           width="256" height="256">
+    </output>
+    {% endif %}
+  </main>
+</body>
+</html>
