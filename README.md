@@ -1,42 +1,14 @@
-# Cat vs Dog · CNN
+# Klasifikasi Baju atau Celana · ANN
 
-Praktikum Kecerdasan Buatan Minggu 13. Aplikasi Flask menerima foto dan
-mengklasifikasikannya sebagai Cat (Kucing) atau Dog (Anjing).
+Model klasifikasi biner yang dilatih dari bobot awal baru. Baju mencakup Shirts dan Tshirts. Celana mencakup Jeans, Trousers, dan Track Pants. Dataset terdiri dari foto katalog [Fashion Product Images (Small)](https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small), dengan [salinan Parquet](https://huggingface.co/datasets/hgjun/fashion-product-images-small) untuk training.
 
-## Model
+Arsitektur memproses foto RGB 32 × 32 dengan dua hidden layer Dense 64 dan 32, lalu satu neuron sigmoid. Input berupa satu item pakaian dalam foto. Angka evaluasi mengukur foto katalog dan kondisi foto berbeda dapat mengubah hasil prediksi.
 
-CNN dilatih dari inisialisasi bobot baru menggunakan gambar dari
-[Cats and Dogs Filtered](https://storage.googleapis.com/mledu-datasets/cats_and_dogs_filtered.zip).
-Model menerima gambar RGB 128 × 128. Arsitekturnya menggunakan tiga blok
-konvolusi, global average pooling, dan keluaran sigmoid.
+| Berkas | Isi |
+|---|---|
+| `clothing_ann.keras` | Bobot dan arsitektur Keras |
+| `clothing_ann.tflite` | Model inferensi LiteRT yang dibaca aplikasi Flask |
+| `train_model.py` | Pelatihan, pembagian data, evaluasi, dan ekspor |
+| `model_metrics.json` | Akurasi, jumlah data, dan confusion matrix |
 
-Kode pelatihan ada di `train_model.py`. Bobot untuk deployment ada di
-`catdog_cnn.tflite`. Jumlah data per partisi, akurasi data uji, confusion
-matrix, dan hasil pengecekan konversi tercatat di `model_metrics.json`.
-Urutan baris dan kolom confusion matrix adalah kucing, anjing.
-
-## Latih ulang di Windows
-
-```cmd
-conda create -n train-catdog-cnn python=3.12 -y
-conda activate train-catdog-cnn
-python -m pip install -r requirements-train.txt
-python train_model.py
-```
-
-## Jalankan aplikasi
-
-```cmd
-conda activate deploy-model-ann
-python -m pip install -r requirements.txt
-python app.py
-```
-
-Buka http://127.0.0.1:5000. Setelah training, contoh foto dari data uji
-tersedia di `.training-cache/samples/`.
-
-## Deploy ke Vercel
-
-Impor repo dari GitHub ke Vercel Hobby. Gunakan root `./` dan pengaturan
-build bawaan. Pastikan `catdog_cnn.tflite` sudah ikut di-commit.
-Aplikasi memakai Flask dan LiteRT.
+Urutan kelas pada confusion matrix adalah **Baju, Celana**. Baris menunjukkan label aktual dan kolom menunjukkan hasil prediksi.

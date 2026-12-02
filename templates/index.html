@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cat vs Dog</title>
+  <title>Klasifikasi Baju atau Celana</title>
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; background: #f3f0e8; color: #22382f; font: 16px system-ui, sans-serif; }
@@ -24,10 +24,10 @@
 </head>
 <body>
   <main>
-    <h1>Cat vs Dog</h1>
+    <h1>Klasifikasi Baju atau Celana</h1>
     {% if error %}<p role="alert">{{ error }}</p>{% endif %}
     <form action="{{ url_for('index') }}" method="post" enctype="multipart/form-data">
-      <label for="image">Pilih foto kucing atau anjing</label>
+      <label for="image">Pilih foto satu baju atau celana</label>
       <input id="image" type="file" name="image" accept="image/jpeg,image/png,image/webp"
              aria-describedby="image-limit" required>
       <small id="image-limit">JPEG, PNG, atau WebP · maksimal 4 MB dan 12 megapiksel</small>
