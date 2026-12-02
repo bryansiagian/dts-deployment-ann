@@ -1,0 +1,35 @@
+{
+  "dataset": "https://huggingface.co/datasets/hgjun/fashion-product-images-small",
+  "seed": 42,
+  "labels": [
+    "Baju",
+    "Celana"
+  ],
+  "parameters": 198785,
+  "subcategory_counts": {
+    "Jeans": 581,
+    "Shirts": 2926,
+    "Track Pants": 304,
+    "Trousers": 528,
+    "Tshirts": 6867
+  },
+  "duplicates_removed": 507,
+  "ambiguous_images_removed": 0,
+  "train": 7841,
+  "validation": 1681,
+  "test": 1684,
+  "epochs_run": 14,
+  "best_epoch": 9,
+  "accuracy": 0.9899049881235155,
+  "confusion_matrix": [
+    [
+      1466,
+      4
+    ],
+    [
+      13,
+      201
+    ]
+  ],
+  "tflite_max_score_difference": 8.493661880493164e-07
+}

@@ -8,11 +8,13 @@ from flask import Flask, render_template, request
 import numpy as np
 from PIL import Image, UnidentifiedImageError
 
+from image_input import prepare_image
+
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 4 * 1024 * 1024
 
 model = Interpreter(
-    model_path=str(Path(__file__).with_name("model.tflite")),
+    model_path=str(Path(__file__).with_name("clothing_ann.tflite")),
     num_threads=1,
 )
 model.allocate_tensors()
@@ -34,19 +36,19 @@ def index():
         with Image.open(upload.stream, formats=("JPEG", "PNG", "WEBP")) as image:
             if image.width * image.height > 12_000_000:
                 return render_template("index.html", error="Resolusi maksimal 12 megapiksel."), 400
-            resized = image.convert("RGB").resize((256, 256), Image.Resampling.NEAREST)
+            pixels = prepare_image(image)
     except (UnidentifiedImageError, Image.DecompressionBombError, OSError, ValueError):
         return render_template("index.html", error="Unggah gambar JPEG, PNG, atau WebP yang valid."), 400
 
-    pixels = np.asarray(resized, dtype=np.float32)[None, ...] / 255.0
+    model_input = pixels.astype(np.float32)[None, ...]
     with model_lock:
-        model.set_tensor(input_index, pixels)
+        model.set_tensor(input_index, model_input)
         model.invoke()
         score = float(model.get_tensor(output_index)[0, 0])
 
-    prediction = "Dog (Anjing)" if score > 0.5 else "Cat (Kucing)"
+    prediction = "Celana" if score >= 0.5 else "Baju"
     preview = BytesIO()
-    resized.save(preview, format="JPEG")
+    Image.fromarray(pixels).save(preview, format="JPEG")
     return render_template(
         "index.html",
         prediction=prediction,
